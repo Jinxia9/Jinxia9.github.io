@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>首页 · Jinxia9 — 個人ホームページ</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Subtle Y2K star sparkles -->
+  <div class="sparkles" aria-hidden="true">
+    <svg class="sparkle" style="top:11%;left:7%;animation-delay:0s" viewBox="0 0 24 24" fill="#fff"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>
+    <svg class="sparkle" style="top:24%;right:6%;width:15px;height:15px;animation-delay:1.1s" viewBox="0 0 24 24" fill="#eef7ff"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>
+    <svg class="sparkle" style="top:66%;left:4%;width:14px;height:14px;animation-delay:2.1s" viewBox="0 0 24 24" fill="#fff"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>
+    <svg class="sparkle" style="top:78%;right:9%;width:20px;height:20px;animation-delay:0.6s" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>
+  </div>
+
+  <!-- Top OS X style menu bar -->
+  <header class="os-menubar">
+    <div class="os-menubar-left">
+      <span class="os-brand" id="brandHomeBtn">✦ Jinxia9</span>
+      <button type="button" class="os-menu-item" data-nav="home">首页</button>
+      <button type="button" class="os-menu-item" data-nav="archive">仓库</button>
+      <button type="button" class="os-menu-item" data-nav="essays">随笔</button>
+      <button type="button" class="os-menu-item" data-nav="calendar">日历</button>
+      <button type="button" class="os-menu-item" data-nav="about">About</button>
+    </div>
+    <div class="os-menubar-right">
+      <span id="osMotionLabel" style="font-size:11.5px;color:#3d536c;cursor:pointer;" title="切换动效">Aqua</span>
+      <span class="os-clock" id="osClock">12/26 17:51</span>
+    </div>
+  </header>
+
+  <main class="desktop-wrap">
+    <div class="app-window">
+      <!-- Title bar -->
+      <div class="win-titlebar">
+        <div class="traffic-lights">
+          <button type="button" class="tl-btn tl-red" id="tlCloseBtn" title="重置窗口布局" aria-label="重置窗口布局"></button>
+          <button type="button" class="tl-btn tl-yellow" id="tlMinBtn" title="收起侧栏小窗" aria-label="收起侧栏小窗"></button>
+          <button type="button" class="tl-btn tl-green" id="tlExpandBtn" title="展开全部小窗" aria-label="展开全部小窗"></button>
+        </div>
+        <div class="win-title-center">
+          <span>Jinxia9 / JINXIA9.APP</span>
+        </div>
+        <div class="win-title-right">
+          <span class="mosaic-bar" aria-hidden="true">
+            <span style="background:#b7d9ff"></span>
+            <span style="background:#74b3fa"></span>
+            <span style="background:#3784e5"></span>
+            <span style="background:#cfe4fa"></span>
+          </span>
+          <span>Patina</span>
+        </div>
+      </div>
+
+      <!-- Browser toolbar -->
+      <div class="win-toolbar">
+        <button type="button" class="aqua-btn" id="backBtn" title="返回上一页">◀</button>
+        <div class="address-pill">
+          <span class="dot-badge" aria-hidden="true"></span>
+          <span class="path" id="breadcrumb">Jinxia9 / 首页</span>
+        </div>
+        <button type="button" class="aqua-btn" id="copyLinkBtn" title="复制本页链接">复制链接</button>
+        <button type="button" class="aqua-btn" id="searchBtn" title="全站搜索 (/)">搜索 /</button>
+        <span class="toolbar-clock" id="liveClock">17:51:35</span>
+        <button type="button" class="aqua-btn primary" id="motionToggleBtn">动效 开</button>
+      </div>
+
+      <!-- Interior 2-column body -->
+      <div class="win-body">
+        <!-- Left sidebar -->
+        <aside class="sidebar">
+          <!-- Profile Card -->
+          <div class="profile-card">
+            <div class="washi-tape" aria-hidden="true"></div>
+            <div class="avatar-frame">
+              <img src="assets/images/avatar.jpg" alt="Jinxia9 avatar" />
+              <span class="heart-sticker" aria-hidden="true">♡</span>
+            </div>
+            <h1 class="profile-name">Jinxia9</h1>
+            <a class="profile-handle" href="https://github.com/Jinxia9" target="_blank" rel="noopener noreferrer">github.com/Jinxia9 ↗</a>
+            <div>
+              <span class="status-pill"><span class="status-dot"></span>ONLINE</span>
+            </div>
+          </div>
+
+          <!-- Restore pills when mini windows are closed -->
+          <div class="restore-pills" id="restoreBar">
+            <button type="button" class="aqua-btn restore-pill" id="restoreMenuBtn">▤ MENU</button>
+            <button type="button" class="aqua-btn restore-pill" id="restoreSoundBtn">♫ SOUND</button>
+          </div>
+
+          <!-- MENU mini window -->
+          <section class="mini-win" id="menuWin">
+            <div class="mini-win-head">
+              <span>▤ MENU</span>
+              <span class="mini-win-ctrls">
+                <button type="button" class="mini-ctrl" data-collapse="menuWin" title="收起">−</button>
+                <button type="button" class="mini-ctrl" data-close="menuWin" title="关闭">×</button>
+              </span>
+            </div>
+            <div class="mini-win-body">
+              <ul class="menu-list" id="sideMenu">
+                <li><button type="button" class="menu-item-btn active" data-nav="home"><span class="menu-item-left">⌂ 首页</span><span class="menu-count">HOME</span></button></li>
+                <li><button type="button" class="menu-item-btn" data-nav="archive"><span class="menu-item-left">🗂 仓库</span><span class="menu-count" id="cntArchive">6</span></button></li>
+                <li><button type="button" class="menu-item-btn" data-nav="essays"><span class="menu-item-left">✎ 随笔</span><span class="menu-count" id="cntEssays">3</span></button></li>
+                <li><button type="button" class="menu-item-btn" data-nav="calendar"><span class="menu-item-left">◷ 日历</span><span class="menu-count">12/26</span></button></li>
+                <li><button type="button" class="menu-item-btn" data-nav="about"><span class="menu-item-left">☺ About Me</span><span class="menu-count">INFO</span></button></li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- SOUND mini window (Patina iPod / iTunes vibe) -->
+          <section class="mini-win" id="soundWin">
+            <div class="mini-win-head sound-head">
+              <span>♫ SOUND</span>
+              <span class="mini-win-ctrls">
+                <button type="button" class="mini-ctrl" data-collapse="soundWin" title="收起">−</button>
+                <button type="button" class="mini-ctrl" data-close="soundWin" title="关闭">×</button>
+              </span>
+            </div>
+            <div class="mini-win-body">
+              <div class="lcd-panel" style="flex-direction:column;align-items:stretch;gap:8px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div class="cd-disc cd-spin" id="bgmDisc" aria-hidden="true"></div>
+                  <div class="lcd-info">
+                    <div class="lcd-title" lang="ja" id="trackTitle">無人の島</div>
+                    <div class="lcd-sub">
+                      <span id="bgmTime">TRUE · 00:00</span>
+                      <span class="eq" id="bgmEq" aria-hidden="true">
+                        <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <input type="range" id="bgmSeek" min="0" max="100" value="0" aria-label="播放进度" style="width:100%;height:6px;accent-color:#2a78db;cursor:pointer;" />
+                <audio id="bgmAudio" preload="metadata" loop src="assets/audio/mujin-no-shima.mp3"></audio>
+              </div>
+
+              <div class="sound-controls">
+                <button type="button" class="aqua-btn primary" id="bgmPlayBtn">▶ 播放</button>
+                <button type="button" class="aqua-btn" id="bgmLoopBtn" title="切换循环">循环 开</button>
+              </div>
+
+              <div class="random-wrap">
+                <button type="button" class="aqua-btn" id="randomBtn">⚄ 随机翻一页</button>
+              </div>
+            </div>
+          </section>
+        </aside>
+
+        <!-- Right main content column -->
+        <section class="main-col">
+          <!-- VIEW 1: HOME -->
+          <div class="view-section active" id="view-home">
+            <div class="hero-card" style="aspect-ratio:16/9;min-height:190px;max-height:310px;">
+              <img src="assets/images/hero-jinxia.jpg" alt="Cross-stitch embroidered Jinxia hero banner on sky blue clouds" />
+              <span class="hero-sticker">♡ patina club</span>
+            </div>
+
+            <!-- Japanese welcome bar -->
+            <div class="welcome-bar">
+              <span aria-hidden="true" style="color:#2a78db;font-size:14px;flex-shrink:0;">✦</span>
+              <div class="marquee-wrap">
+                <span class="welcome-jp" lang="ja" id="jpGreeting">いらっしゃいませ。ここは記憶とアイデアの小さな引き出しです。</span>
+              </div>
+            </div>
+
+            <!-- Middle 2-col panels -->
+            <div class="mid-grid">
+              <!-- Recent Updates -->
+              <section class="panel-win">
+                <div class="panel-head">
+                  <span>最近更新 <span class="sub">WHAT'S NEW</span></span>
+                  <button type="button" class="panel-more" data-nav="essays">更多 »</button>
+                </div>
+                <div class="panel-body">
+                  <ul class="update-list" id="recentUpdatesList"></ul>
+                </div>
+              </section>
+
+              <!-- Showcase -->
+              <section class="panel-win">
+                <div class="panel-head showcase-head">
+                  <span>我的展柜 <span class="sub">SHOWCASE</span></span>
+                  <button type="button" class="panel-more" data-nav="archive">全部 »</button>
+                </div>
+                <div class="panel-body">
+                  <div class="showcase-grid" id="showcaseGrid"></div>
+                </div>
+              </section>
+            </div>
+
+            <!-- Bottom 3 tilted scrapbook cards -->
+            <div class="trio-grid">
+              <button type="button" class="scrap-card scrap-diary" id="cardDiaryBtn">
+                <span class="scrap-label">▤ DIARY.TXT</span>
+                <span class="scrap-content">「冬天傍晚的窗户上有一层薄薄的雾，泡了一杯热柚子茶，决定把自己的主页搭成千禧年的蓝色桌面……」</span>
+                <span class="scrap-link">随笔摘页 ↗</span>
+              </button>
+
+              <button type="button" class="scrap-card scrap-library" id="cardLibraryBtn">
+                <span class="scrap-label">▤ LIBRARY CARD</span>
+                <span class="scrap-content"><strong>正在阅读</strong>：《午后蓝调设计札记》<br />进度：第 4 章 · 1 篇摘录</span>
+                <span class="scrap-link">查看书卡 ↗</span>
+              </button>
+
+              <button type="button" class="scrap-card scrap-cal" data-nav="calendar">
+                <span class="scrap-label">▤ CALENDAR</span>
+                <span class="cal-big-date" id="homeCalDate">12 月 26 日</span>
+                <span class="scrap-link">心情与日程 ↗</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- VIEW 2: ARCHIVE -->
+          <div class="view-section" id="view-archive">
+            <section class="panel-win">
+              <div class="panel-head showcase-head">
+                <span>仓库 <span class="sub">ARCHIVE</span></span>
+                <div class="filter-bar" id="archiveFilters">
+                  <button type="button" class="tab-pill active" data-filter="all">全部</button>
+                  <button type="button" class="tab-pill" data-filter="web">网页</button>
+                  <button type="button" class="tab-pill" data-filter="note">札记</button>
+                  <button type="button" class="tab-pill" data-filter="collect">收藏</button>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="archive-grid" id="archiveGrid"></div>
+              </div>
+            </section>
+          </div>
+
+          <!-- VIEW 3: ESSAYS -->
+          <div class="view-section" id="view-essays">
+            <section class="panel-win">
+              <div class="panel-head">
+                <span>随笔 <span class="sub">NOTES & ESSAYS</span></span>
+                <span class="sub" id="essayCountLabel">3 篇（占位示例，可随时替换）</span>
+              </div>
+              <div class="panel-body">
+                <ul class="update-list" id="allEssaysList"></ul>
+              </div>
+            </section>
+          </div>
+
+          <!-- VIEW 4: CALENDAR -->
+          <div class="view-section" id="view-calendar">
+            <section class="panel-win">
+              <div class="panel-head" style="background:linear-gradient(180deg,#e7f6ee,#cfead9);">
+                <span>月历 <span class="sub">CALENDAR & SCHEDULE</span></span>
+                
+              </div>
+              <div class="panel-body">
+                <div class="cal-topbar">
+                  <div class="cal-title-meta">
+                    <span class="cal-selected-chip" id="calSelectedChip">已选：2026-12-26</span>
+                    <button type="button" class="aqua-btn" id="calTodayBtn">返回今天</button>
+                  </div>
+                  <div class="cal-actions-right">
+                    <button type="button" class="aqua-btn primary" id="calAddBtn">＋ 添加日程</button>
+                  </div>
+                </div>
+
+                <div class="cal-loading-bar" id="calLoadingBar">正在同步月历数据…</div>
+                <div class="cal-error-banner" id="calLoadError"></div>
+
+                <div class="cal-main-layout">
+                  <div>
+                    <div class="cal-month-nav">
+                      <button type="button" class="aqua-btn" id="calPrevBtn">◀ 上月</button>
+                      <strong class="cal-month-title" id="calMonthTitle">2026 年 12 月</strong>
+                      <button type="button" class="aqua-btn" id="calNextBtn">下月 ▶</button>
+                    </div>
+                    <div class="cal-grid" id="calGrid"></div>
+                  </div>
+
+                  <aside class="cal-day-panel" aria-live="polite">
+                    <div class="cal-day-panel-head">
+                      <span class="cal-day-panel-title" id="calSelectedLabel">2026-12-26 当天安排</span>
+                      <button type="button" class="aqua-btn" id="calDayAddBtn" style="height:24px;padding:0 8px;font-size:11px;">＋ 新增</button>
+                    </div>
+                    <div id="calDayContent"></div>
+                  </aside>
+                </div>
+
+                <div class="cal-summary-grid">
+                  <section class="cal-summary-box">
+                    <div class="cal-summary-head">
+                      <span>本月日程总览</span>
+                      <span class="sub" id="calSumScheduleCount">0 条</span>
+                    </div>
+                    <div class="cal-summary-body" id="calSumSchedules"></div>
+                  </section>
+
+                  <section class="cal-summary-box">
+                    <div class="cal-summary-head ddl-head">
+                      <span>本月 DDL 汇总</span>
+                      <span class="sub" id="calSumDdlCount" style="color:#7c520d;">0 条</span>
+                    </div>
+                    <div class="cal-summary-body" id="calSumDdls"></div>
+                  </section>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- VIEW 5: ABOUT ME -->
+          <div class="view-section" id="view-about">
+            <section class="panel-win">
+              <div class="panel-head">
+                <span>About Me <span class="sub">ABOUT JINXIA9.TXT</span></span>
+                <a class="panel-more" href="https://github.com/Jinxia9" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">GitHub ↗</a>
+              </div>
+              <div class="panel-body">
+                <div class="about-grid">
+                  <div class="about-avatar">
+                    <img src="assets/images/avatar.jpg" alt="Jinxia9" />
+                  </div>
+                  <div>
+                    <h3 style="margin:0 0 6px;font-size:18px;">你好，这里是 Jinxia9 ✦</h3>
+                    <p style="margin:0;color:#334457;">
+                      <span lang="ja">こんにちは！</span>这是一个灵感来自 <strong>Mac OS X Aqua / Patina</strong> 与复古手账桌面风格的个人主页预览稿。你可以在这里放自己的随笔、代码仓库、读书记录、歌单与日常备忘。
+                    </p>
+                    <div class="kv-list">
+                      <span class="kv-k">GitHub</span><span><a href="https://github.com/Jinxia9" target="_blank" rel="noopener noreferrer" style="color:#1b62c2;">https://github.com/Jinxia9</a></span>
+                      <span class="kv-k">主题配色</span><span>Patina 冰蓝 / 拉丝银灰 / 鼠尾草 LCD</span>
+                      <span class="kv-k">当前状态</span><span>预览稿（确认后可拆分为 GitHub Pages 多文件结构）</span>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- VIEW 6: INLINE READER (Essays & Archive items open in-page) -->
+          <div class="view-section" id="view-reader">
+            <section class="panel-win">
+              <div class="panel-head">
+                <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                  <button type="button" class="aqua-btn" id="readerBackBtn" style="height:26px;">← 返回</button>
+                  <span id="readerKindLabel" style="white-space:nowrap;">随笔正文</span>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="aqua-btn" id="readerPrevBtn" style="height:26px;">← 上一篇</button>
+                  <button type="button" class="aqua-btn" id="readerNextBtn" style="height:26px;">下一篇 →</button>
+                </div>
+              </div>
+              <div class="panel-body" style="padding:20px;">
+                <div id="readerBody"></div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </div>
+
+      <!-- Footer -->
+      <footer class="win-footer">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="tag-pill tag-blue" style="font-family:var(--font-mono);font-weight:700;">Jinxia9</span>
+          <span class="kaomoji" style="white-space:nowrap;font-size:12px;">₍ᐢ.ˬ.ᐢ₎ ♡</span>
+          <span class="barcode" aria-hidden="true"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span>Jinxia9 / <span lang="ja">個人ホームページ</span></span>
+          <button type="button" class="aqua-btn" id="backTopBtn" style="height:24px;">回到首页 ↑</button>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Floating OS X style Dock -->
+  <nav class="os-dock" aria-label="快捷导航">
+    <button type="button" class="dock-btn active" data-nav="home"><span class="dock-icon">⌂</span><span>首页</span></button>
+    <button type="button" class="dock-btn" data-nav="archive"><span class="dock-icon">🗂</span><span>仓库</span></button>
+    <button type="button" class="dock-btn" data-nav="essays"><span class="dock-icon">✎</span><span>随笔</span></button>
+    <button type="button" class="dock-btn" data-nav="calendar"><span class="dock-icon">◷</span><span>日历</span></button>
+    <button type="button" class="dock-btn" data-nav="about"><span class="dock-icon">☺</span><span>About</span></button>
+    <button type="button" class="dock-btn" id="dockSearchBtn"><span class="dock-icon">⌕</span><span>搜索</span></button>
+  </nav>
+
+  <!-- Detail / Lightbox Modal -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true">
+    <div class="modal-win">
+      <div class="mini-win-head">
+        <span id="modalHeaderTitle">详情</span>
+        <button type="button" class="mini-ctrl" id="modalCloseBtn" title="关闭">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot">
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="aqua-btn" id="modalPrevBtn">←</button>
+          <button type="button" class="aqua-btn" id="modalNextBtn">→</button>
+        </div>
+        <button type="button" class="aqua-btn primary" id="modalOkBtn">收到 ♡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true">
+    <div class="modal-win">
+      <div class="mini-win-head">
+        <span>⌕ 全站搜索</span>
+        <button type="button" class="mini-ctrl" id="searchCloseBtn" title="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" class="aqua-input" id="searchInput" style="width:100%;" placeholder="输入关键词搜索随笔、展柜或仓库..." />
+        <div class="search-result-list" id="searchResults"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendar Detail Modal -->
+  <div class="modal-backdrop" id="calDetailModal" role="dialog" aria-modal="true">
+    <div class="modal-win" style="max-width:520px;">
+      <div class="mini-win-head">
+        <span id="calDetailHead">日程详情</span>
+        <button type="button" class="mini-ctrl" id="calDetailCloseBtn" title="关闭">×</button>
+      </div>
+      <div class="modal-body" id="calDetailBody"></div>
+      <div class="modal-foot">
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="aqua-btn" id="calDetailEditBtn">编辑</button>
+          <button type="button" class="aqua-btn" id="calDetailDeleteBtn" style="color:#a12626;border-color:#d89c9c;">删除</button>
+        </div>
+        <button type="button" class="aqua-btn primary" id="calDetailOkBtn">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendar Add / Edit Modal -->
+  <div class="modal-backdrop" id="calFormModal" role="dialog" aria-modal="true">
+    <div class="modal-win" style="max-width:540px;">
+      <div class="mini-win-head">
+        <span id="calFormHead">添加日程</span>
+        <button type="button" class="mini-ctrl" id="calFormCloseBtn" title="关闭">×</button>
+      </div>
+      <form class="modal-body cal-form-grid" id="calForm" novalidate>
+        <div class="cal-error-banner" id="calFormError"></div>
+
+        <div class="cal-field">
+          <label for="calFieldTitle">日程标题 *</label>
+          <input type="text" class="aqua-input" id="calFieldTitle" placeholder="例如：复习日语语法、提交期末报告" required />
+        </div>
+
+        <div class="cal-field">
+          <label for="calFieldDate">日期 *</label>
+          <input type="date" class="aqua-input" id="calFieldDate" required />
+        </div>
+
+        <div class="cal-field">
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;">
+            <input type="checkbox" id="calFieldAllDay" /> 全天事项（不限具体时间）
+          </label>
+        </div>
+
+        <div class="cal-form-row" id="calTimeRow">
+          <div class="cal-field">
+            <label for="calFieldStart">开始时间</label>
+            <input type="time" class="aqua-input" id="calFieldStart" value="09:00" />
+          </div>
+          <div class="cal-field">
+            <label for="calFieldEnd">结束时间</label>
+            <input type="time" class="aqua-input" id="calFieldEnd" value="10:00" />
+          </div>
+        </div>
+
+        <div class="cal-field">
+          <label for="calFieldNoteType">备注类型</label>
+          <select class="aqua-input" id="calFieldNoteType">
+            <option value="text">普通文本</option>
+            <option value="address">地址</option>
+            <option value="todo">待办</option>
+          </select>
+        </div>
+
+        <div class="cal-field" id="calNoteTextWrap">
+          <label for="calFieldNoteText" id="calNoteTextLabel">备注内容</label>
+          <textarea class="aqua-textarea" id="calFieldNoteText" placeholder="填写说明、补充信息..."></textarea>
+        </div>
+
+        <div class="cal-field" id="calNoteTodoWrap" style="display:none;">
+          <label>待办列表</label>
+          <div style="display:flex;gap:6px;">
+            <input type="text" class="aqua-input" id="calTodoAddInput" placeholder="输入一条待办后点击添加..." />
+            <button type="button" class="aqua-btn" id="calTodoAddBtn" style="flex-shrink:0;">＋ 添加</button>
+          </div>
+          <div class="todo-builder-list" id="calTodoBuilderList"></div>
+        </div>
+      </form>
+      <div class="modal-foot">
+        <button type="button" class="aqua-btn" id="calFormCancelBtn">取消</button>
+        <button type="button" class="aqua-btn primary" id="calFormSaveBtn">保存日程</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendar Delete Confirmation Modal -->
+  <div class="modal-backdrop" id="calDeleteModal" role="dialog" aria-modal="true">
+    <div class="modal-win" style="max-width:400px;">
+      <div class="mini-win-head">
+        <span>确认删除</span>
+        <button type="button" class="mini-ctrl" id="calDelCloseBtn" title="关闭">×</button>
+      </div>
+      <div class="modal-body" id="calDelMessage" style="font-size:13.5px;">确定要删除这条日程吗？删除后无法恢复。</div>
+      <div class="modal-foot">
+        <button type="button" class="aqua-btn" id="calDelCancelBtn">取消</button>
+        <button type="button" class="aqua-btn primary" id="calDelConfirmBtn" style="background:linear-gradient(180deg,#ff8c85,#d93f34);border-color:#9e2a22;">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="toast" id="toast">已复制</div>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
