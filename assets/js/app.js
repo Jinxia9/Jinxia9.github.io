@@ -1189,6 +1189,191 @@
         syncRestoreBar();
       });
 
+      /* Native Audio BGM Player (無人の島 - TRUE) — with buffering & error feedback */
+      (function () {
+        const audio = $("bgmAudio");
+        const playBtn = $("bgmPlayBtn");
+        const loopBtn = $("bgmLoopBtn");
+        const seek = $("bgmSeek");
+        const timeEl = $("bgmTime");
+        const disc = $("bgmDisc");
+        const eq = $("bgmEq");
+        if (!audio || !playBtn) return;
+
+        audio.preload = "auto";
+        let isBuffering = false;
+        let lastErr = "";
+
+        function fmt(sec) {
+          if (!isFinite(sec) || sec < 0) return "00:00";
+          const m = Math.floor(sec / 60);
+          const ss = Math.floor(sec % 60);
+          return String(m).padStart(2, "0") + ":" + String(ss).padStart(2, "0");
+        }
+        function errReason() {
+          const e = audio.error;
+          if (!e) return "播放失败，请稍后重试";
+          if (e.code === 1) return "加载被中止";
+          if (e.code === 2) return "网络错误，加载中断";
+          if (e.code === 3) return "音频解码失败";
+          if (e.code === 4) return "找不到音频文件或格式不支持";
+          return "播放失败，请稍后重试";
+        }
+        function syncUI() {
+          const playing = !audio.paused && !audio.ended;
+          playBtn.textContent = isBuffering ? "缓冲中…" : (playing ? "❚❚ 暂停" : "▶ 播放");
+          disc.classList.toggle("playing", playing && !isBuffering);
+          eq.classList.toggle("playing", playing && !isBuffering);
+          if (lastErr) {
+            timeEl.textContent = lastErr;
+            return;
+          }
+          if (isBuffering) {
+            timeEl.textContent = "缓冲中，请稍候…";
+            return;
+          }
+          const total = isFinite(audio.duration) ? fmt(audio.duration) : "--:--";
+          timeEl.textContent = playing
+            ? `${fmt(audio.currentTime)} / ${total}`
+            : `TRUE · ${fmt(audio.currentTime)}`;
+        }
+        playBtn.addEventListener("click", () => {
+          lastErr = "";
+          if (audio.paused) {
+            if (audio.error) audio.load();
+            isBuffering = true;
+            syncUI();
+            audio.play()
+              .then(() => {
+                isBuffering = false;
+                syncUI();
+              })
+              .catch((err) => {
+                isBuffering = false;
+                const msg = (err && err.name === "NotAllowedError")
+                  ? "浏览器拦截播放，请再点一次"
+                  : errReason();
+                lastErr = msg;
+                syncUI();
+                showToast(msg);
+              });
+          } else {
+            audio.pause();
+            isBuffering = false;
+            syncUI();
+          }
+        });
+        loopBtn.addEventListener("click", () => {
+          audio.loop = !audio.loop;
+          loopBtn.textContent = audio.loop ? "循环 开" : "循环 关";
+        });
+        audio.addEventListener("waiting", () => {
+          if (!audio.paused) { isBuffering = true; syncUI(); }
+        });
+        audio.addEventListener("canplay", () => {
+          isBuffering = false;
+          syncUI();
+        });
+        audio.addEventListener("playing", () => {
+          isBuffering = false;
+          lastErr = "";
+          syncUI();
+        });
+        audio.addEventListener("timeupdate", () => {
+          if (isFinite(audio.duration) && audio.duration > 0) {
+            seek.value = String(Math.round((audio.currentTime / audio.duration) * 100));
+          }
+          isBuffering = false;
+          syncUI();
+        });
+        audio.addEventListener("error", () => {
+          isBuffering = false;
+          lastErr = errReason();
+          syncUI();
+          showToast(lastErr);
+        });
+        audio.addEventListener("play", syncUI);
+        audio.addEventListener("pause", () => { isBuffering = false; syncUI(); });
+        audio.addEventListener("ended", () => { isBuffering = false; syncUI(); });
+        seek.addEventListener("input", () => {
+          if (isFinite(audio.duration) && audio.duration > 0) {
+            audio.currentTime = (Number(seek.value) / 100) * audio.duration;
+          }
+        });
+        syncUI();
+      })();
+
+      /* Wire events */
+      document.querySelectorAll("[data-nav]").forEach(btn => {
+        btn.addEventListener("click", () => navigate(btn.dataset.nav));
+      });
+      $("brandHomeBtn").addEventListener("click", () => navigate("home"));
+      $("backTopBtn").addEventListener("click", () => navigate("home"));
+      $("backBtn").addEventListener("click", () => {
+        if (state.history.length > 1) {
+          state.history.pop();
+          navigate(state.history[state.history.length - 1], false);
+        } else {
+          navigate("home", false);
+        }
+      });
+
+      $("copyLinkBtn").addEventListener("click", () => safeCopy(window.location.href));
+      $("searchBtn").addEventListener("click", openSearch);
+      $("dockSearchBtn").addEventListener("click", openSearch);
+      $("searchCloseBtn").addEventListener("click", () => $("searchModal").classList.remove("open"));
+      $("searchInput").addEventListener("input", (e) => renderSearchResults(e.target.value));
+      $("searchModal").addEventListener("click", (e) => {
+        if (e.target === $("searchModal")) $("searchModal").classList.remove("open");
+      });
+
+      $("motionToggleBtn").addEventListener("click", () => {
+        state.motionOn = !state.motionOn;
+        document.body.classList.toggle("reduce-motion", !state.motionOn);
+        $("motionToggleBtn").textContent = state.motionOn ? "动效 开" : "动效 关";
+        $("osMotionLabel").textContent = state.motionOn ? "Aqua" : "Static";
+        showToast(state.motionOn ? "已开启动效" : "已关闭动效");
+      });
+      $("osMotionLabel").addEventListener("click", () => $("motionToggleBtn").click());
+
+
+
+      /* Mini windows collapse / close / restore */
+      document.querySelectorAll("[data-collapse]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          $(btn.dataset.collapse).classList.toggle("collapsed");
+        });
+      });
+      document.querySelectorAll("[data-close]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          $(btn.dataset.close).classList.add("hidden");
+          syncRestoreBar();
+        });
+      });
+      $("restoreMenuBtn").addEventListener("click", () => {
+        $("menuWin").classList.remove("hidden", "collapsed");
+        syncRestoreBar();
+      });
+      $("restoreSoundBtn").addEventListener("click", () => {
+        $("soundWin").classList.remove("hidden", "collapsed");
+        syncRestoreBar();
+      });
+      $("tlCloseBtn").addEventListener("click", () => {
+        $("menuWin").classList.remove("hidden", "collapsed");
+        $("soundWin").classList.remove("hidden", "collapsed");
+        syncRestoreBar();
+        showToast("已重置小窗口布局");
+      });
+      $("tlMinBtn").addEventListener("click", () => {
+        $("menuWin").classList.add("collapsed");
+        $("soundWin").classList.add("collapsed");
+      });
+      $("tlExpandBtn").addEventListener("click", () => {
+        $("menuWin").classList.remove("hidden", "collapsed");
+        $("soundWin").classList.remove("hidden", "collapsed");
+        syncRestoreBar();
+      });
+
       /* Native Audio BGM Player (無人の島 - TRUE) */
       (function () {
         const audio = $("bgmAudio");
