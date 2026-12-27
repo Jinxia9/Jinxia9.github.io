@@ -730,9 +730,9 @@
           ${noteHtml}
         `;
 
-        // Toggle DDL items cannot be deleted/edited as full DDL management system, only allow editing schedules cleanly
-        $("calDetailEditBtn").style.display = isDdl ? "none" : "inline-flex";
-        $("calDetailDeleteBtn").style.display = isDdl ? "none" : "inline-flex";
+        // Allow editing & deleting both schedules and DDLs
+        $("calDetailEditBtn").style.display = "inline-flex";
+        $("calDetailDeleteBtn").style.display = "inline-flex";
 
         $("calDetailBody").querySelectorAll("[data-detail-todo-id]").forEach(cb => {
           cb.addEventListener("change", () => {
@@ -811,9 +811,10 @@
         if (editId) {
           const ev = state.calEvents.find(x => x.id === editId);
           if (!ev) return;
-          $("calFormHead").textContent = "编辑日程";
+          $("calFormHead").textContent = ev.kind === "ddl" ? "编辑 DDL" : "编辑日程";
           $("calFieldTitle").value = ev.title || "";
           $("calFieldDate").value = ev.date || state.calSelected;
+          if ($("calFieldKind")) $("calFieldKind").value = ev.kind === "ddl" ? "ddl" : "schedule";
           $("calFieldAllDay").checked = Boolean(ev.allDay);
           $("calFieldStart").value = ev.startTime || "09:00";
           $("calFieldEnd").value = ev.endTime || "10:00";
@@ -821,9 +822,10 @@
           $("calFieldNoteText").value = ev.noteText || "";
           state.calDraftTodos = (ev.todos || []).map(t => ({ ...t }));
         } else {
-          $("calFormHead").textContent = "添加日程";
+          $("calFormHead").textContent = "添加日程 / DDL";
           $("calFieldTitle").value = "";
           $("calFieldDate").value = defaultDate || state.calSelected;
+          if ($("calFieldKind")) $("calFieldKind").value = "schedule";
           $("calFieldAllDay").checked = false;
           $("calFieldStart").value = "09:00";
           $("calFieldEnd").value = "10:00";
@@ -852,6 +854,7 @@
 
         const title = $("calFieldTitle").value.trim();
         const date = $("calFieldDate").value.trim();
+        const kind = $("calFieldKind") ? $("calFieldKind").value : "schedule";
         const category = "default";
         const allDay = $("calFieldAllDay").checked;
         const startTime = allDay ? "" : $("calFieldStart").value.trim();
@@ -892,10 +895,10 @@
             errEl.classList.add("show");
             return;
           }
-          nextEvents[idx] = { ...nextEvents[idx], title, date, category, allDay, startTime, endTime, noteType, noteText, todos };
+          nextEvents[idx] = { ...nextEvents[idx], kind, title, date, category, allDay, startTime, endTime, noteType, noteText, todos };
         } else {
           savedId = `evt_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-          nextEvents.push({ id: savedId, kind: "schedule", title, date, category, allDay, startTime, endTime, noteType, noteText, todos });
+          nextEvents.push({ id: savedId, kind, title, date, category, allDay, startTime, endTime, noteType, noteText, todos });
         }
 
         const res = saveCalendarEvents(nextEvents);
@@ -1375,6 +1378,13 @@
       });
       $("calFieldAllDay").addEventListener("change", syncCalFormTimeUI);
       $("calFieldNoteType").addEventListener("change", syncCalFormNoteUI);
+      if ($("calFieldKind")) {
+        $("calFieldKind").addEventListener("change", () => {
+          const isDdl = $("calFieldKind").value === "ddl";
+          $("calFormHead").textContent = state.calEditingId ? (isDdl ? "编辑 DDL" : "编辑日程") : (isDdl ? "添加 DDL" : "添加日程");
+          $("calFormSaveBtn").textContent = isDdl ? "保存 DDL" : "保存日程";
+        });
+      }
       $("calTodoAddBtn").addEventListener("click", () => {
         const txt = $("calTodoAddInput").value.trim();
         if (!txt) return;
