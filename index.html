@@ -447,9 +447,18 @@
           <input type="text" class="aqua-input" id="calFieldTitle" placeholder="例如：复习日语语法、提交期末报告" required />
         </div>
 
-        <div class="cal-field">
-          <label for="calFieldDate">日期 *</label>
-          <input type="date" class="aqua-input" id="calFieldDate" required />
+        <div class="cal-form-row">
+          <div class="cal-field">
+            <label for="calFieldDate">日期 *</label>
+            <input type="date" class="aqua-input" id="calFieldDate" required />
+          </div>
+          <div class="cal-field">
+            <label for="calFieldKind">类型</label>
+            <select class="aqua-input" id="calFieldKind">
+              <option value="schedule">● 日程</option>
+              <option value="ddl">▲ DDL（截止事项）</option>
+            </select>
+          </div>
         </div>
 
         <div class="cal-field">
